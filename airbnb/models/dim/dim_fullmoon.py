@@ -10,7 +10,8 @@ def is_holiday(date_col):
 def model(dbt, session):
     dbt.config(
         materialized="table",
-        packages=["holidays", "snowflake-connector-python[pandas]"]
+        packages=["holidays", "snowflake-connector-python[pandas]"],
+        enabled=False
         # enabled=False # We are adding this line in the Model Lifecycle / Disabling Models section
     )
 

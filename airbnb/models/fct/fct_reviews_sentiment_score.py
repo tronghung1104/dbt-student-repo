@@ -1,20 +1,15 @@
 from textblob import TextBlob
 
 
-def get_sentiment(text):
-    return TextBlob(text).sentiment.polarity
-
-
 def model(dbt, session):
     dbt.config(
         materialized="table",
-        packages=["textblob", "snowflake-connector-python[pandas]"]
+        packages=["textblob", "snowflake-connector-python[pandas]"],
     )
 
-    reviews_df = dbt.ref("fct_reviews")
+    reviews_df = dbt.ref("fct_reviews").to_pandas()
+    reviews_df["SENTIMENT_SCORE"] = reviews_df["REVIEW_TEXT"].apply(
+        lambda review: TextBlob(review).sentiment.polarity
+    )
 
-    df = reviews_df.to_pandas()
-
-    df["SENTIMENT_SCORE"] = df["REVIEW_TEXT"].apply(get_sentiment)
-
-    return df
+    return reviews_df

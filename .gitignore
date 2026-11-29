@@ -30,3 +30,15 @@ set-env.sh
 set-env.ps1
 /airbnb/target*/
 .env
+
+# Môi trường Python
+.venv/
+
+# Biến môi trường, gồm cả .env.local, .env.prod...
+.env.*
+!.env.example
+
+# Khóa xác thực
+*.pem
+*.p8
+*.key
